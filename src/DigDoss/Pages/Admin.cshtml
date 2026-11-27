@@ -94,6 +94,16 @@
                             </div>
                         }
                         </div>
+                        @if (group.Key == "Odoo")
+                        {
+                            <div class="odoo-test">
+                                <button id="test-odoo" type="button" class="quiet" data-url="@Url.Page("/Admin", "TestOdoo")" disabled="@Model.Applying">
+                                    @T("Odoo-verbinding testen")
+                                </button>
+                                <p id="odoo-test-feedback" class="notice" role="status" hidden></p>
+                                <p id="odoo-test-last" class="muted" hidden>@T("Laatste Odoo-test") <time></time></p>
+                            </div>
+                        }
                     </details>
                 }
                 <button type="submit" class="primary" disabled="@Model.Applying">@T("Toepassen")</button>

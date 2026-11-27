@@ -7,7 +7,8 @@
             <label for="article-code">@T("Artikelnummer of barcode")</label>
             <div class="inline">
                 <input name="code" id="article-code" value="@Model.Code" placeholder="@T("Scan of voer een code in")" required maxlength="128"
-                       autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+                       autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+                <button id="clear-code" class="quiet" type="button" aria-label="@T("Zoekveld wissen")" title="@T("Zoekveld wissen")" hidden>×</button>
                 <button class="primary" type="submit">@T("Zoeken")</button>
             </div>
         </form>

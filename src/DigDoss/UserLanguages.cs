@@ -117,7 +117,8 @@ public static class UiText
         "Artikelen in cache", "Catalogus", "Laatste vernieuwing mislukt", "Eerste lading bezig", "Leeg", "Beschikbaar", "Tijdelijk onbeschikbaar",
         "Bovenliggende map", "De map is niet bereikbaar. Typ een ander serverpad.",
         "Controleer of de app terug bereikbaar is. Gebruik het nieuwe adres als je het HTTPS-adres wijzigde.",
-        "Toepassen is niet gelukt.", "Instellingen opgeslagen. De app start opnieuw…"
+        "Toepassen is niet gelukt.", "Instellingen opgeslagen. De app start opnieuw…",
+        "Odoo-verbinding wordt getest…", "De Odoo-test kon geen resultaat ophalen."
     ];
 }
 

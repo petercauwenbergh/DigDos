@@ -80,7 +80,9 @@ Voor de pc gebruikt dit profiel [https://localhost:7165](https://localhost:7165)
 
 Bij het eerste bezoek toont Digitaal Dossier een installatievoorstel. Met **Installeren** opent de browser het installatievenster zodra die optie beschikbaar is. Via het browsermenu kun je de app ook later toevoegen aan het startscherm of installeren op de pc. [Installatie van webapps in Chrome](https://web.dev/articles/customize-install)
 
-Koppel op de TC27 een DataWedge-profiel aan Chrome, zet **Keystroke Output** aan, voeg Enter toe als suffix en stuur Enter als toetsgebeurtenis. Test scan en manuele invoer. Controleer op de TC27 dat **Foto toevoegen** of **Nieuw** de achtercamera opent en dat je met **Foto nemen** en **Bevestigen** een opname kunt opslaan. Geef Chrome cameratoegang als de site daarom vraagt. Als Chrome de camera in de app niet kan openen, gebruik je **Camera-app openen**. Test ook de PDF-preview. [Zebra DataWedge](https://techdocs.zebra.com/datawedge/13-0/guide/output/keystroke/) · [Chrome Camera Capture](https://developer.chrome.com/blog/imagecapture/)
+Koppel op de TC27 een DataWedge-profiel aan Chrome. Zet **Keystroke Output** en **Send Characters as Events** aan. Open **Basic Data Formatting** en zet **Prefix to data** op `~DD~` en **Send ENTER key** aan. Laat **Send Enter as string** uit. Het prefix markeert het begin van de scan, ook wanneer iemand al in het zoekveld typt. Test dat de scan de bestaande invoer en preview vervangt en meteen zoekt, zowel met als zonder focus in het zoekveld. [Zebra Basic Data Formatting](https://techdocs.zebra.com/datawedge/latest/guide/process/bdf/) · [Zebra Keystroke Output](https://techdocs.zebra.com/datawedge/latest/guide/output/keystroke/)
+
+Controleer op de TC27 dat **Foto toevoegen** of **Nieuw** de achtercamera opent en dat je met **Foto nemen** en **Bevestigen** een opname kunt opslaan. Geef Chrome cameratoegang als de site daarom vraagt. Als Chrome de camera in de app niet kan openen, gebruik je **Camera-app openen**. Test ook de PDF-preview. [Chrome Camera Capture](https://developer.chrome.com/blog/imagecapture/)
 
 ## Weekrapport en uploadherstel
 

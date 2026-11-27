@@ -2,6 +2,15 @@ import { t } from './language.js';
 'use strict';
 
 const code = document.querySelector('#article-code');
+const clearCode = document.querySelector('#clear-code');
+function setSearchCode(value) {
+    code.value = value;
+    code.dispatchEvent(new Event('input', { bubbles: true }));
+}
+if (clearCode) {
+    clearCode.hidden = !code.value;
+    clearCode.addEventListener('click', () => setSearchCode(''));
+}
 code?.addEventListener('focus', () => code.select());
 code?.form.addEventListener('submit', event => {
     code.value = code.value.trim();
@@ -9,6 +18,63 @@ code?.form.addEventListener('submit', event => {
         event.preventDefault();
         code.setCustomValidity(t('Voer een geldige barcode of artikelnummer in.'));
         code.reportValidity();
+        return;
+    }
+    code.blur();
+});
+
+// The DataWedge prefix marks the start of a scan when the search field is being edited.
+const scanPrefix = '~DD~';
+let scan = null;
+let prefixKeys = '';
+let lastScanKey = 0;
+if (code) document.addEventListener('keydown', event => {
+    const editable = event.target.closest?.('input, textarea, select, [contenteditable]');
+    if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey ||
+        (editable && editable !== code) || document.querySelector('dialog[open]') ||
+        event.key === 'Escape' || event.key === 'Tab') {
+        scan = null;
+        prefixKeys = '';
+        return;
+    }
+
+    if (event.timeStamp - lastScanKey > 1500) {
+        scan = null;
+        prefixKeys = '';
+    }
+    if (event.key.length === 1) {
+        lastScanKey = event.timeStamp;
+        if (prefixKeys !== null && (editable === code || scan === null || scan.length < scanPrefix.length)) {
+            prefixKeys = (prefixKeys + event.key).slice(-scanPrefix.length);
+            if (prefixKeys === scanPrefix) {
+                event.preventDefault();
+                scan = '';
+                prefixKeys = null;
+                setSearchCode('');
+                code.blur();
+                return;
+            }
+        }
+    } else if (prefixKeys !== null && event.key !== 'Shift') {
+        prefixKeys = '';
+    }
+
+    if (editable === code) return;
+    if (event.key === 'Enter' && scan !== null) {
+        event.preventDefault();
+        const scanned = scan.length <= code.maxLength ? scan.trim() : '';
+        scan = null;
+        prefixKeys = '';
+        if (!scanned) return;
+        setSearchCode(scanned);
+        code.form.requestSubmit();
+    } else if (event.key.length === 1 && (event.key !== ' ' || scan !== null)) {
+        event.preventDefault();
+        if (scan === null) {
+            scan = '';
+            setSearchCode('');
+        }
+        if (scan.length <= code.maxLength) scan += event.key;
     }
 });
 
@@ -28,6 +94,7 @@ function clearPreview() {
 }
 
 code?.addEventListener('input', () => {
+    clearCode.hidden = !code.value;
     code.setCustomValidity('');
     if (code.value.trim() || !preview) return;
 
@@ -36,6 +103,9 @@ code?.addEventListener('input', () => {
     filename.textContent = '';
     previous.disabled = next.disabled = true;
     for (const file of files) file.setAttribute('aria-pressed', 'false');
+});
+window.addEventListener('pageshow', () => {
+    if (clearCode) clearCode.hidden = !code.value;
 });
 
 function selectFile(index) {

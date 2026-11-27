@@ -73,6 +73,36 @@ public sealed class ConfigurationEditorTests : IDisposable
     }
 
     [Fact]
+    public void OdooTestUsesDraftValuesWithoutSavingOrSendingTheStoredKeyToAnotherAddress()
+    {
+        const string original = """
+            { "Dossier": { "Odoo": { "Url": "https://odoo.example.invalid", "Database": "demo",
+                "User": "api", "CompanyIds": [1, 2] } }, "Secrets": { "OdooKey": "stored-key" } }
+            """;
+        var path = Prepare(original);
+        var configuration = new ConfigurationBuilder().AddJsonFile(path).Build();
+        var settings = configuration.GetSection("Dossier").Get<Settings>()!;
+        var editor = new ConfigurationEditor(path, true, configuration, settings);
+        var revision = editor.Read().Revision;
+        var fields = new Dictionary<string, string>
+        {
+            ["Dossier:Odoo:Database"] = "draft",
+            ["Dossier:Odoo:CompanyIds"] = "3",
+            ["Secrets:OdooKey"] = ""
+        };
+        var (options, key) = editor.ReadOdooTest(fields, revision);
+        Assert.Equal("draft", options.Database);
+        Assert.Equal(new[] { 3 }, options.CompanyIds);
+        Assert.Equal("stored-key", key);
+
+        fields["Dossier:Odoo:Url"] = "https://another.example.invalid";
+        Assert.Throws<ConfigurationEditException>(() => editor.ReadOdooTest(fields, revision));
+        fields["Secrets:OdooKey"] = "new-key";
+        Assert.Equal("new-key", editor.ReadOdooTest(fields, revision).Key);
+        Assert.Equal(original, File.ReadAllText(path));
+    }
+
+    [Fact]
     public void ProductionExposesHostFieldsAndNeverReturnsSecretValues()
     {
         var path = Prepare("""

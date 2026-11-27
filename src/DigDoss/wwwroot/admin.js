@@ -95,6 +95,36 @@ const applying = document.getElementById('apply-status');
 if (applying) awaitRestart(applying);
 
 const form = document.querySelector('.admin-form');
+const testOdoo = document.getElementById('test-odoo');
+testOdoo?.addEventListener('click', async () => {
+    const feedback = document.getElementById('odoo-test-feedback');
+    const lastTest = document.getElementById('odoo-test-last');
+    const time = lastTest.querySelector('time');
+    const body = new URLSearchParams();
+    for (const name of ['revision', '__RequestVerificationToken']) body.set(name, form.elements.namedItem(name).value);
+    for (const field of testOdoo.closest('details').querySelectorAll('[name^="config."]'))
+        body.set(field.name, field.value);
+
+    testOdoo.disabled = true;
+    feedback.hidden = false;
+    feedback.className = 'notice';
+    feedback.textContent = t('Odoo-verbinding wordt getest…');
+    try {
+        const response = await fetch(testOdoo.dataset.url, { method: 'POST', body });
+        if (!response.ok || response.redirected) throw new Error();
+        const result = await response.json();
+        feedback.textContent = result.message;
+        feedback.classList.add(result.success ? 'success' : 'error');
+        time.dateTime = result.checkedAt;
+        time.textContent = new Date(result.checkedAt).toLocaleString(document.documentElement.lang);
+        lastTest.hidden = false;
+    } catch {
+        feedback.classList.add('error');
+        feedback.textContent = t('De Odoo-test kon geen resultaat ophalen.');
+    } finally {
+        testOdoo.disabled = false;
+    }
+});
 form?.addEventListener('submit', async event => {
     if (event.defaultPrevented) return;
     event.preventDefault();

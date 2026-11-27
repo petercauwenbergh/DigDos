@@ -250,4 +250,17 @@
   <data name="Kies een geldig dossierpad. In Development moet het onder .local liggen." xml:space="preserve"><value>Choose a valid file path. In Development it must be under .local.</value></data>
   <data name="Het configuratiebestand bevat geen JSON-object." xml:space="preserve"><value>The configuration file does not contain a JSON object.</value></data>
   <data name="Het bestand is ondertussen gewijzigd. Open de pagina opnieuw en vergelijk je wijzigingen." xml:space="preserve"><value>The file has changed. Reopen this page and compare your changes.</value></data>
+  <data name="Zoekveld wissen" xml:space="preserve"><value>Clear search</value></data>
+  <data name="Getypt wachtwoord tonen" xml:space="preserve"><value>Show typed password</value></data>
+  <data name="Gebruiker en wachtwoord onthouden" xml:space="preserve"><value>Remember username and password</value></data>
+  <data name="Odoo-verbinding testen" xml:space="preserve"><value>Test Odoo connection</value></data>
+  <data name="Laatste Odoo-test" xml:space="preserve"><value>Last Odoo test</value></data>
+  <data name="Odoo-verbinding wordt getest…" xml:space="preserve"><value>Testing the Odoo connection…</value></data>
+  <data name="De Odoo-test kon geen resultaat ophalen." xml:space="preserve"><value>The Odoo test could not retrieve a result.</value></data>
+  <data name="Odoo-verbinding geslaagd. Producten zijn leesbaar." xml:space="preserve"><value>Odoo connection succeeded. Products can be read.</value></data>
+  <data name="Odoo-test mislukt. Controleer de verbinding, aanmeldgegevens en productrechten." xml:space="preserve"><value>Odoo test failed. Check the connection, credentials and product permissions.</value></data>
+  <data name="De Odoo-instellingen kunnen niet worden getest." xml:space="preserve"><value>The Odoo settings could not be tested.</value></data>
+  <data name="Controleer het HTTPS-adres, de database, de technische gebruiker, de API-sleutel, de bedrijfs-ID's en de time-out." xml:space="preserve"><value>Check the HTTPS address, database, technical user, API key, company IDs and timeout.</value></data>
+  <data name="Vul een API-sleutel in om een gewijzigd Odoo-adres of een gewijzigde sleutelverwijzing te testen." xml:space="preserve"><value>Enter an API key to test a changed Odoo address or key reference.</value></data>
+  <data name="Het aanmeldformulier is vernieuwd. Meld je opnieuw aan." xml:space="preserve"><value>The sign-in form was refreshed. Please sign in again.</value></data>
 </root>

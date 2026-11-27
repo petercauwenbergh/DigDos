@@ -13,6 +13,7 @@ public sealed class LocalAccounts(Settings settings, IHostEnvironment environmen
 {
     public const string Prefix = "local:";
     public const string StampClaim = "digdoss:account-stamp";
+    public const string DemoPassword = "lokaal";
     private readonly PasswordHasher<string> hasher = new();
     private readonly object gate = new();
     private bool initialized;
@@ -45,9 +46,9 @@ public sealed class LocalAccounts(Settings settings, IHostEnvironment environmen
                     if ((long)count.ExecuteScalar()! == 0)
                     {
                         using var tx = db.BeginTransaction();
-                        Insert(db, tx, "admin", "lokaal", AccountRole.Administrator);
-                        Insert(db, tx, "foto", "lokaal", AccountRole.Photo);
-                        Insert(db, tx, "lezer", "lokaal", AccountRole.Reader);
+                        Insert(db, tx, "admin", DemoPassword, AccountRole.Administrator);
+                        Insert(db, tx, "foto", DemoPassword, AccountRole.Photo);
+                        Insert(db, tx, "lezer", DemoPassword, AccountRole.Reader);
                         tx.Commit();
                     }
                 }

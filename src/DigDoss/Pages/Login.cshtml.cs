@@ -1,22 +1,40 @@
 using System.ComponentModel.DataAnnotations;
+using System.Net;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Core.Infrastructure;
+using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.RateLimiting;
 
 namespace DigDoss.Pages;
 
 [EnableRateLimiting("Login")]
+[RefreshLoginForm]
 public sealed class LoginModel(LocalAccounts accounts, IServiceProvider services, IHostEnvironment environment) : PageModel
 {
+    private const string RememberedUsername = "DigDoss.RememberedUsername";
     [BindProperty, Required, StringLength(70)] public string Username { get; set; } = "";
     [BindProperty, Required, StringLength(256)] public string Password { get; set; } = "";
+    [BindProperty] public bool Remember { get; set; }
     [BindProperty(SupportsGet = true)] public string? ReturnUrl { get; set; }
-    public bool Demo => environment.IsDevelopment();
+    private bool Demo => environment.IsDevelopment();
+    public bool ShowDemoAccounts => Demo && HttpContext.Connection.RemoteIpAddress is { } ip && IPAddress.IsLoopback(ip);
 
-    public IActionResult OnGet() => User.Identity?.IsAuthenticated == true ? AfterLogin() : Page();
+    public IActionResult OnGet(bool expired)
+    {
+        if (User.Identity?.IsAuthenticated == true) return AfterLogin();
+        if (Request.Cookies[RememberedUsername] is { Length: > 0 and <= 70 } name)
+        {
+            Username = name;
+            Remember = true;
+        }
+        if (expired)
+            ModelState.AddModelError("", UiText.T("Het aanmeldformulier is vernieuwd. Meld je opnieuw aan."));
+        return Page();
+    }
 
     private IActionResult AfterLogin() =>
         Url.IsLocalUrl(ReturnUrl) ? LocalRedirect(ReturnUrl!) : RedirectToPage("/Index");
@@ -32,7 +50,8 @@ public sealed class LoginModel(LocalAccounts accounts, IServiceProvider services
             {
                 var localName = name.StartsWith(LocalAccounts.Prefix, StringComparison.OrdinalIgnoreCase)
                     ? name[LocalAccounts.Prefix.Length..] : name;
-                if (accounts.Verify(localName, Password) is { } account)
+                if ((!Demo || ShowDemoAccounts || Password != LocalAccounts.DemoPassword) &&
+                    accounts.Verify(localName, Password) is { } account)
                 {
                     claims.Add(new(ClaimTypes.NameIdentifier, LocalAccounts.Prefix + account.Name));
                     claims.Add(new(ClaimTypes.Name, account.Name));
@@ -48,6 +67,13 @@ public sealed class LoginModel(LocalAccounts accounts, IServiceProvider services
 
             if (claims.Count > 0)
             {
+                if (Remember)
+                    Response.Cookies.Append(RememberedUsername, name, new CookieOptions
+                    {
+                        HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, MaxAge = TimeSpan.FromDays(30)
+                    });
+                else if (Request.Cookies.ContainsKey(RememberedUsername))
+                    Response.Cookies.Delete(RememberedUsername);
                 await HttpContext.SignInAsync(new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme)));
                 return AfterLogin();
             }
@@ -67,4 +93,20 @@ public sealed class LoginModel(LocalAccounts accounts, IServiceProvider services
         await HttpContext.SignOutAsync();
         return RedirectToPage("/Login");
     }
+}
+
+[AttributeUsage(AttributeTargets.Class)]
+internal sealed class RefreshLoginFormAttribute : Attribute, IAlwaysRunResultFilter
+{
+    public void OnResultExecuting(ResultExecutingContext context)
+    {
+        if (context.Result is IAntiforgeryValidationFailedResult)
+            context.Result = new RedirectToPageResult("/Login", new
+            {
+                expired = true,
+                returnUrl = context.HttpContext.Request.Query["ReturnUrl"].ToString()
+            });
+    }
+
+    public void OnResultExecuted(ResultExecutedContext context) { }
 }

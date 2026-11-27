@@ -18,6 +18,21 @@ De demo opent op [https://localhost:7164](https://localhost:7164). Meld aan met 
 
 Zet in `/admin` onder **Odoo** de instelling **Odoo-catalogus gebruiken in Development** op **Ja** en pas de configuratie toe. De app laadt de gekozen bedrijven bij het opstarten en daarna dagelijks op het ingestelde tijdstip. Zoekopdrachten gebruiken eerst de lokale catalogus in het geheugen. Bij een zoekmisser vraagt de app Odoo gericht naar de referentie of barcode. Aanmelden en fotorechten gebruiken de lokale gebruikers.
 
+### De demo testen op een scanner
+
+1. Kies een DNS-naam onder een publiek beheerd domein. Voeg in de interne DNS een `A`-record toe dat die naam naar het wifi-IPv4-adres van de pc stuurt. Vraag voor dezelfde naam een Let's Encrypt-certificaat aan met DNS-01. De verificatie gebruikt een publiek `TXT`-record onder `_acme-challenge`, de webapp blijft op het lokale netwerk. Bewaar met win-acme het certificaat in `LocalMachine\My`, met de gekozen DNS-naam als certificaatonderwerp. Gebruik de DNS-providerplugin voor automatische verlenging. [Let's Encrypt DNS-01](https://letsencrypt.org/docs/challenge-types/#dns-01-challenge) · [Windows-certificaatopslag in win-acme](https://www.win-acme.com/reference/plugins/store/certificatestore)
+2. Stel via `/admin` op `https://localhost:7164` een lokaal lees- of fotoaccount in met een eigen wachtwoord. Het standaard demowachtwoord werkt alleen op de pc zelf.
+3. Stop de gewone demo als die draait. Open PowerShell als administrator en start de netwerktest vanuit de projectmap. Die start één app met de lokale beheerpagina op poort `7164` en de scannerpagina op poort `7166`. Het script bepaalt het subnet van de gekozen netwerkkaart en maakt tijdelijk een firewallregel voor dat subnet. Kestrel zoekt het certificaat bij iedere start op in de Windows-certificaatopslag.
+
+   ```powershell
+   .\Start-ScannerTest.ps1 -PcIp 192.168.1.10 -DnsName digdoss-test.example.com
+   ```
+
+4. Open op de scanner `https://<dns-naam>:7166` en meld aan. De netwerktest gebruikt de lokale dossiers en Odoo-instellingen van Development. Gebruik de demo op `https://localhost:7164` voor `/admin`.
+5. Stop de netwerktest in PowerShell met **Ctrl+C**. De app stopt met luisteren op poort `7166` en het script verwijdert zijn tijdelijke firewallregel.
+
+Heb je het certificaat als PFX, geef dan ook `-CertificatePath` mee. Het script vraagt het wachtwoord bij het starten.
+
 | Invoer | Demogeval |
 | --- | --- |
 | `5412345678908` of `9015-01174` | Montagebeugel gegalvaniseerd |
@@ -55,5 +70,7 @@ Broncode staat in `src/DigDoss`, xUnit-tests in `tests/DigDoss.Tests` en WiX in 
 
 ## To-do
 
-- [ ] Vinkje 'Gebruiker en wachtwoord onthouden' op het aanmeldscherm. Laat de browser het wachtwoord beheren.
-- [ ] Voeg in de Odoo-configuratie een knop toe om de verbinding met de ingevulde instellingen te testen. Toon de verbindingsstatus en het tijdstip van de laatste test.
+- [x] Vinkje 'Gebruiker en wachtwoord onthouden' op het aanmeldscherm. Laat de browser het wachtwoord beheren. Het oogje toont alleen handmatig getypte invoer.
+- [x] Testknop in de Odoo-configuratie voor de ingevulde instellingen, met de verbindingsstatus en het tijdstip van de laatste test.
+- [x] Wisknop zolang het zoekveld tekst bevat. De knop leegt het zoekveld en het voorbeeldvenster.
+- [ ] Toon bij een leeg zoekveld een cameraknop op de plek van de wisknop. Gebruik de camera om een barcode te scannen en start de zoekopdracht met de gescande code.

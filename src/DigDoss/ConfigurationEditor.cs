@@ -88,22 +88,7 @@ public sealed class ConfigurationEditor(string path, bool development, IConfigur
             var original = ReadBytes();
             RequireRevision(revision, Fingerprint(original));
             var document = Parse(original);
-            var changes = new Dictionary<string, JsonNode?>(StringComparer.OrdinalIgnoreCase);
-            foreach (var field in Describe(document))
-            {
-                if (!field.Editable || !submitted.TryGetValue(field.Key, out var value) ||
-                    (field.Type == "password" ? value.Length == 0 : value.Trim() == field.Value)) continue;
-                var parsed = ParseField(field, field.Type == "password" ? value : value.Trim());
-                var key = field.Key switch
-                {
-                    "Secrets:OdooKey" => ResolveSecret(document, "Dossier:Odoo:KeyReference", field.Key),
-                    "Secrets:MailPassword" => ResolveSecret(document, "Dossier:Mail:PasswordReference", field.Key),
-                    _ => field.Key
-                };
-                if (!changes.TryAdd(key, parsed))
-                    throw new ConfigurationEditException("Gebruik afzonderlijke verwijzingen voor de Odoo-sleutel en het SMTP-wachtwoord.");
-                WriteProperty(document, key, parsed);
-            }
+            var changes = ApplyFields(document, Describe(document), submitted);
 
             if (changes.Count == 0) throw new ConfigurationEditException("Pas minstens één instelling aan.");
             Validate(document, changes);
@@ -120,6 +105,52 @@ public sealed class ConfigurationEditor(string path, bool development, IConfigur
                 }
             };
         }
+    }
+
+    public (OdooSettings Options, string Key) ReadOdooTest(IReadOnlyDictionary<string, string> submitted, string revision)
+    {
+        lock (gate)
+        {
+            var original = ReadBytes();
+            RequireRevision(revision, Fingerprint(original));
+            var document = Parse(original);
+            var fields = Describe(document).Where(field => field.Group == "Odoo" && field.Key is not
+                ("Dossier:Odoo:Users" or "Dossier:Odoo:PhotoGroupId" or "Dossier:Odoo:UseInDevelopment"));
+            var changes = ApplyFields(document, fields, submitted);
+            using var candidate = Merge(document, changes);
+            var options = candidate.GetSection("Dossier:Odoo").Get<OdooSettings>() ?? new();
+            var newKey = submitted.GetValueOrDefault("Secrets:OdooKey");
+            if (!options.HasCatalogConnection(candidate) || options.TimeoutSeconds is < 1 or > 60)
+                throw new ConfigurationEditException("Controleer het HTTPS-adres, de database, de technische gebruiker, de API-sleutel, de bedrijfs-ID's en de time-out.");
+            if (string.IsNullOrEmpty(newKey) &&
+                (!string.Equals(options.Url.TrimEnd('/'), settings.Odoo.Url.TrimEnd('/'), StringComparison.Ordinal) ||
+                 !string.Equals(options.KeyReference, settings.Odoo.KeyReference, StringComparison.OrdinalIgnoreCase)))
+                throw new ConfigurationEditException("Vul een API-sleutel in om een gewijzigd Odoo-adres of een gewijzigde sleutelverwijzing te testen.");
+
+            return (options, candidate[options.KeyReference]!);
+        }
+    }
+
+    private Dictionary<string, JsonNode?> ApplyFields(JsonObject document, IEnumerable<ConfigurationField> fields,
+        IReadOnlyDictionary<string, string> submitted)
+    {
+        var changes = new Dictionary<string, JsonNode?>(StringComparer.OrdinalIgnoreCase);
+        foreach (var field in fields)
+        {
+            if (!field.Editable || !submitted.TryGetValue(field.Key, out var value) ||
+                (field.Type == "password" ? value.Length == 0 : value.Trim() == field.Value)) continue;
+            var parsed = ParseField(field, field.Type == "password" ? value : value.Trim());
+            var key = field.Key switch
+            {
+                "Secrets:OdooKey" => ResolveSecret(document, "Dossier:Odoo:KeyReference", field.Key),
+                "Secrets:MailPassword" => ResolveSecret(document, "Dossier:Mail:PasswordReference", field.Key),
+                _ => field.Key
+            };
+            if (!changes.TryAdd(key, parsed))
+                throw new ConfigurationEditException("Gebruik afzonderlijke verwijzingen voor de Odoo-sleutel en het SMTP-wachtwoord.");
+            WriteProperty(document, key, parsed);
+        }
+        return changes;
     }
 
     private IReadOnlyList<ConfigurationField> Describe(JsonObject document)
@@ -211,14 +242,20 @@ public sealed class ConfigurationEditor(string path, bool development, IConfigur
         !value.StartsWith('@') && !value.EndsWith('@') &&
         !value.Any(ch => char.IsWhiteSpace(ch) || char.IsControl(ch) || ch == ':');
 
-    private void Validate(JsonObject document, Dictionary<string, JsonNode?> changes)
+    private ConfigurationManager Merge(JsonObject document, Dictionary<string, JsonNode?> changes)
     {
         using var stream = new MemoryStream(Encoding.UTF8.GetBytes(document.ToJsonString()));
-        using var merged = new ConfigurationManager();
+        var merged = new ConfigurationManager();
         var fallback = current.AsEnumerable().Where(entry => !changes.Keys.Any(key =>
             entry.Key.StartsWith(key + ":", StringComparison.OrdinalIgnoreCase)));
         merged.AddInMemoryCollection(fallback);
         merged.AddJsonStream(stream);
+        return merged;
+    }
+
+    private void Validate(JsonObject document, Dictionary<string, JsonNode?> changes)
+    {
+        using var merged = Merge(document, changes);
         var candidate = merged.GetSection("Dossier").Get<Settings>() ?? new();
         if (!candidate.HasValidLimits())
             throw new ConfigurationEditException("Controleer het fotoformaat, de uploadlimieten, poorten en controle-intervallen.");

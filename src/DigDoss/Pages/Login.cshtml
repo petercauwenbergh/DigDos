@@ -11,16 +11,31 @@
             <input asp-for="ReturnUrl" type="hidden">
             <div asp-validation-summary="ModelOnly" class="notice error" role="alert"></div>
             <label asp-for="Username">@T("Gebruikersnaam")</label>
-            <input asp-for="Username" autocomplete="username" autofocus required maxlength="70">
+            <input asp-for="Username" autocomplete="@(Model.Remember ? "username" : "off")" autofocus required maxlength="70">
             <span asp-validation-for="Username"></span>
             <label asp-for="Password">@T("Wachtwoord")</label>
-            <input asp-for="Password" type="password" autocomplete="current-password" required maxlength="256">
+            <div class="inline password-entry">
+                <input asp-for="Password" type="password" autocomplete="@(Model.Remember ? "current-password" : "off")" required maxlength="256">
+                <button id="show-typed-password" class="quiet" type="button" disabled aria-pressed="false" aria-controls="typed-password"
+                        aria-label="@T("Getypt wachtwoord tonen")" title="@T("Getypt wachtwoord tonen")">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                        <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z" />
+                        <circle cx="12" cy="12" r="2.5" />
+                    </svg>
+                </button>
+            </div>
+            <output id="typed-password" class="typed-password" for="Password" hidden></output>
             <span asp-validation-for="Password"></span>
+            <label class="remember-login"><input asp-for="Remember" type="checkbox"> @T("Gebruiker en wachtwoord onthouden")</label>
             <button class="primary" type="submit">@T("Aanmelden")</button>
         </form>
-        @if (Model.Demo)
+        @if (Model.ShowDemoAccounts)
         {
-            <p class="demo">@T("Lokale demo bij eerste gebruik.") <code>foto</code>, <code>lezer</code>, <code>admin</code> · @T("Wachtwoord") <code>lokaal</code>.</p>
+            <p class="demo">@T("Lokale demo bij eerste gebruik.") <code>foto</code>, <code>lezer</code>, <code>admin</code> · @T("Wachtwoord") <code>@LocalAccounts.DemoPassword</code>.</p>
         }
     </section>
 </main>
+
+@section Scripts {
+    <script src="~/login.js" asp-append-version="true" defer></script>
+}

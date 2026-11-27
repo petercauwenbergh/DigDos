@@ -20,7 +20,7 @@ async function visible(page, text) {
 async function login(page, user) {
     await page.goto(base);
     await page.getByLabel('Gebruikersnaam').fill(user);
-    await page.getByLabel('Wachtwoord').fill('lokaal');
+    await page.getByLabel('Wachtwoord', { exact: true }).fill('lokaal');
     await page.getByRole('button', { name: 'Aanmelden', exact: true }).click();
     await page.getByLabel('Artikelnummer of barcode').waitFor();
 }
@@ -83,12 +83,23 @@ async function main() {
         await login(page, 'foto');
         assert.equal(await installOffer.isVisible(), false);
         const search = page.getByLabel('Artikelnummer of barcode');
-        assert(await search.evaluate(field => document.activeElement === field));
+        assert(await search.evaluate(field => document.activeElement !== field));
         assert((await search.boundingBox()).y < 100);
         assert.equal(await page.getByRole('heading', { name: 'Digitaal Dossier', exact: true }).count(), 0);
         await visible(page, 'Online');
-        await find(page, '5412345678922', true);
+        await page.keyboard.type('9015-01174');
+        await page.keyboard.press('Enter');
+        await visible(page, 'Montagebeugel gegalvaniseerd');
+        assert(await search.evaluate(field => document.activeElement !== field));
+        await search.fill('oude invoer');
+        await search.press('End');
+        await page.keyboard.type('~DD~');
+        assert.equal(await search.inputValue(), '');
+        await page.keyboard.type('5412345678922');
+        await page.keyboard.press('Enter');
         await visible(page, 'Koppelstuk RVS');
+        assert.equal(await search.inputValue(), '5412345678922');
+        assert(await search.evaluate(field => document.activeElement !== field));
         await visible(page, 'Geen resultaat');
 
         const addPhoto = page.getByRole('button', { name: 'Foto toevoegen', exact: true });

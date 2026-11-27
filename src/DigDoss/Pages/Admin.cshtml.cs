@@ -10,7 +10,7 @@ namespace DigDoss.Pages;
 [RequestSizeLimit(128 * 1024)]
 public sealed class AdminModel(ConfigurationEditor editor, LocalAccounts accounts, ServerFolders folders,
     RestartCoordinator coordinator, RestartState restart, IHostEnvironment environment, IConfiguration configuration,
-    ILogger<AdminModel> log) : PageModel
+    IHttpClientFactory clients, ILogger<AdminModel> log) : PageModel
 {
     public string FileName => editor.FileName;
     public string Revision { get; private set; } = "";
@@ -31,9 +31,7 @@ public sealed class AdminModel(ConfigurationEditor editor, LocalAccounts account
 
     public IActionResult OnPostApply(string revision)
     {
-        var changes = Request.Form.Where(pair => pair.Key.StartsWith("config.", StringComparison.OrdinalIgnoreCase))
-            .ToDictionary(pair => pair.Key["config.".Length..], pair => pair.Value.ToString(),
-                StringComparer.OrdinalIgnoreCase);
+        var changes = ConfigurationInput();
         try
         {
             if (!Actor.StartsWith(LocalAccounts.Prefix, StringComparison.Ordinal) &&
@@ -68,6 +66,35 @@ public sealed class AdminModel(ConfigurationEditor editor, LocalAccounts account
 
     public IActionResult OnGetApplyStatus() =>
         new JsonResult(new { pending = coordinator.Requested, error = restart.Error });
+
+    public async Task<IActionResult> OnPostTestOdooAsync(string revision, CancellationToken ct)
+    {
+        string message;
+        bool success = false;
+        try
+        {
+            var (options, key) = editor.ReadOdooTest(ConfigurationInput(), revision);
+            using var credentials = new ConfigurationManager();
+            credentials[options.KeyReference] = key;
+            using var http = clients.CreateClient("Odoo");
+            http.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
+            await new OdooClient(http, new Settings { Odoo = options }, credentials).Probe(ct);
+            message = "Odoo-verbinding geslaagd. Producten zijn leesbaar.";
+            success = true;
+        }
+        catch (ConfigurationEditException ex) { message = ex.Message; }
+        catch (UpstreamException) { message = "Odoo-test mislukt. Controleer de verbinding, aanmeldgegevens en productrechten."; }
+        catch (Exception ex) when (ex is JsonException or ArgumentException or InvalidOperationException or
+            FormatException or IOException or UnauthorizedAccessException)
+        {
+            message = "De Odoo-instellingen kunnen niet worden getest.";
+        }
+        return new JsonResult(new { success, message = UiText.T(message), checkedAt = DateTimeOffset.UtcNow });
+    }
+
+    private Dictionary<string, string> ConfigurationInput() => Request.Form
+        .Where(pair => pair.Key.StartsWith("config.", StringComparison.OrdinalIgnoreCase))
+        .ToDictionary(pair => pair.Key["config.".Length..], pair => pair.Value.ToString(), StringComparer.OrdinalIgnoreCase);
 
     public IActionResult OnGetFolders(string? folder, bool files)
     {

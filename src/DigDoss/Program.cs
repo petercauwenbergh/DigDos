@@ -100,6 +100,15 @@ static async Task<(int Code, bool Restart)> RunApplication(string[] args, Restar
         builder.Configuration.AddEnvironmentVariables();
     }
 
+    IPNetwork? scannerSubnet = null;
+    if (local && builder.Configuration["DevelopmentScannerSubnet"] is { Length: > 0 } subnet)
+    {
+        if (!IPNetwork.TryParse(subnet, out var parsedSubnet) || parsedSubnet.PrefixLength == 0 ||
+            parsedSubnet.BaseAddress.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork)
+            throw new InvalidOperationException("Vul bij DevelopmentScannerSubnet een IPv4-subnet in CIDR-notatie in.");
+        scannerSubnet = parsedSubnet;
+    }
+
     var adminUsers = builder.Configuration.GetSection("Administration:Users").Get<string[]>() ?? [];
     var settings = builder.Configuration.GetSection("Dossier").Get<Settings>() ?? new();
     if (local)
@@ -137,14 +146,14 @@ static async Task<(int Code, bool Restart)> RunApplication(string[] args, Restar
     builder.Services.AddSingleton<IPhotoProcessor, PhotoProcessor>();
     builder.Services.AddSingleton<PhotoUploads>();
     builder.Services.AddSingleton<Catalog>();
+    builder.Services.AddHttpClient("Odoo", http => http.Timeout = TimeSpan.FromSeconds(settings.Odoo.TimeoutSeconds))
+        .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
     if (!local || settings.Odoo.UseInDevelopment)
     {
         if (!settings.Odoo.HasCatalogConnection(builder.Configuration))
             throw new InvalidOperationException("Vul een HTTPS-adres, database, technische gebruiker, API-sleutel en bedrijfs-ID in voor Odoo.");
         builder.Services.AddSingleton(sp => new OdooClient(
             sp.GetRequiredService<IHttpClientFactory>().CreateClient("Odoo"), settings, builder.Configuration));
-        builder.Services.AddHttpClient("Odoo", http => http.Timeout = TimeSpan.FromSeconds(settings.Odoo.TimeoutSeconds))
-            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         builder.Services.AddSingleton<ICatalogSource>(sp => sp.GetRequiredService<OdooClient>());
     }
     else
@@ -275,7 +284,10 @@ static async Task<(int Code, bool Restart)> RunApplication(string[] args, Restar
     if (!local) app.UseHsts();
     app.Use(async (context, next) =>
     {
-        if (local && (context.Connection.RemoteIpAddress is not { } ip || !IPAddress.IsLoopback(ip)))
+        var ip = context.Connection.RemoteIpAddress;
+        if (local && (ip is null || !IPAddress.IsLoopback(ip) &&
+            (scannerSubnet?.Contains(ip) != true || context.Request.Path.StartsWithSegments("/admin") ||
+             context.Request.Path.StartsWithSegments("/api/demo"))))
         {
             context.Response.StatusCode = 403;
             return;
