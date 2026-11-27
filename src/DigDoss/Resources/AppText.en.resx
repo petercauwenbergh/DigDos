@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Taal" xml:space="preserve"><value>Language</value></data>
+  <data name="Taal wijzigen" xml:space="preserve"><value>Change language</value></data>
+  <data name="Weergavetaal" xml:space="preserve"><value>Display language</value></data>
+  <data name="Opslaan" xml:space="preserve"><value>Save</value></data>
+  <data name="Naar Digitaal Dossier" xml:space="preserve"><value>Back to Digitaal Dossier</value></data>
+  <data name="Deze instelling bepaalt de taal van de app en de Odoo-productnaam." xml:space="preserve"><value>This setting controls the language of the app and the Odoo product name.</value></data>
+  <data name="Taal opgeslagen." xml:space="preserve"><value>Language saved.</value></data>
+  <data name="Kies een geldige taal." xml:space="preserve"><value>Choose a valid language.</value></data>
+  <data name="Beheer" xml:space="preserve"><value>Administration</value></data>
+  <data name="Afmelden" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Aanmelden" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Gebruikersnaam" xml:space="preserve"><value>Username</value></data>
+  <data name="Wachtwoord" xml:space="preserve"><value>Password</value></data>
+  <data name="Meld je aan bij Digitaal Dossier." xml:space="preserve"><value>Sign in to Digitaal Dossier.</value></data>
+  <data name="Lokale demo bij eerste gebruik." xml:space="preserve"><value>Local demo accounts for your first visit.</value></data>
+  <data name="Gebruikersnaam of wachtwoord klopt niet." xml:space="preserve"><value>The username or password is incorrect.</value></data>
+  <data name="Aanmelden is tijdelijk niet beschikbaar." xml:space="preserve"><value>Sign-in is temporarily unavailable.</value></data>
+  <data name="Digitaal Dossier installeren" xml:space="preserve"><value>Install Digitaal Dossier</value></data>
+  <data name="Open de app via een pictogram op je toestel." xml:space="preserve"><value>Open the app from an icon on your device.</value></data>
+  <data name="Open het browsermenu en kies" xml:space="preserve"><value>Open the browser menu and select</value></data>
+  <data name="App installeren" xml:space="preserve"><value>Install app</value></data>
+  <data name="of" xml:space="preserve"><value>or</value></data>
+  <data name="Toevoegen aan startscherm" xml:space="preserve"><value>Add to home screen</value></data>
+  <data name="Installeren" xml:space="preserve"><value>Install</value></data>
+  <data name="Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Artikel zoeken" xml:space="preserve"><value>Find a product</value></data>
+  <data name="Artikelnummer of barcode" xml:space="preserve"><value>Product number or barcode</value></data>
+  <data name="Scan of voer een code in" xml:space="preserve"><value>Scan or enter a code</value></data>
+  <data name="Zoeken" xml:space="preserve"><value>Search</value></data>
+  <data name="Voer een barcode of artikelnummer van maximaal 128 tekens in." xml:space="preserve"><value>Enter a barcode or product number of up to 128 characters.</value></data>
+  <data name="Voer een geldige barcode of artikelnummer in." xml:space="preserve"><value>Enter a valid barcode or product number.</value></data>
+  <data name="Gevonden artikelen" xml:space="preserve"><value>Matching products</value></data>
+  <data name="Meerdere artikelen gevonden" xml:space="preserve"><value>Multiple products found</value></data>
+  <data name="Bedrijf" xml:space="preserve"><value>Company</value></data>
+  <data name="Dossier" xml:space="preserve"><value>File</value></data>
+  <data name="Nieuw" xml:space="preserve"><value>New</value></data>
+  <data name="Foto toevoegen" xml:space="preserve"><value>Add a photo</value></data>
+  <data name="Opgeslagen" xml:space="preserve"><value>Saved</value></data>
+  <data name="Artikel niet gevonden." xml:space="preserve"><value>Product not found.</value></data>
+  <data name="Odoo tijdelijk onbereikbaar." xml:space="preserve"><value>Odoo is temporarily unavailable.</value></data>
+  <data name="Dit interne artikelnummer heeft geen ondersteund dossierformaat." xml:space="preserve"><value>The internal product number format is unsupported.</value></data>
+  <data name="Dossieropslag tijdelijk onbereikbaar." xml:space="preserve"><value>File storage is temporarily unavailable.</value></data>
+  <data name="Geen resultaat" xml:space="preserve"><value>No results</value></data>
+  <data name="Geen bestanden" xml:space="preserve"><value>No files</value></data>
+  <data name="Bestanden" xml:space="preserve"><value>Files</value></data>
+  <data name="Voorbeeld" xml:space="preserve"><value>Preview</value></data>
+  <data name="Vorige" xml:space="preserve"><value>Previous</value></data>
+  <data name="Volgende" xml:space="preserve"><value>Next</value></data>
+  <data name="Het voorbeeld kon niet worden geladen." xml:space="preserve"><value>The preview could not be loaded.</value></data>
+  <data name="PDF openen" xml:space="preserve"><value>Open PDF</value></data>
+  <data name="Bestand downloaden" xml:space="preserve"><value>Download file</value></data>
+  <data name="PDF laden…" xml:space="preserve"><value>Loading PDF…</value></data>
+  <data name="Vorige PDF-pagina" xml:space="preserve"><value>Previous PDF page</value></data>
+  <data name="Volgende PDF-pagina" xml:space="preserve"><value>Next PDF page</value></data>
+  <data name="Pagina {0} van {1}" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="PDF-voorbeeld niet beschikbaar." xml:space="preserve"><value>PDF preview is unavailable.</value></data>
+  <data name="Nieuwe dossierfoto" xml:space="preserve"><value>New file photo</value></data>
+  <data name="Camerabeeld" xml:space="preserve"><value>Camera view</value></data>
+  <data name="Voorbeeld van de opname" xml:space="preserve"><value>Photo preview</value></data>
+  <data name="Camera openen…" xml:space="preserve"><value>Opening camera…</value></data>
+  <data name="Annuleren" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Camera-app openen" xml:space="preserve"><value>Open camera app</value></data>
+  <data name="Opnieuw nemen" xml:space="preserve"><value>Retake</value></data>
+  <data name="Foto nemen" xml:space="preserve"><value>Take photo</value></data>
+  <data name="Bevestigen" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Open de camera-app om een foto te nemen." xml:space="preserve"><value>Open the camera app to take a photo.</value></data>
+  <data name="Chrome heeft geen cameratoegang. Open de camera-app of geef de site toegang." xml:space="preserve"><value>Chrome cannot access the camera. Open the camera app or allow access for this site.</value></data>
+  <data name="De camera kon niet worden geopend. Probeer de camera-app." xml:space="preserve"><value>The camera could not be opened. Try the camera app.</value></data>
+  <data name="De opname lukte niet. Probeer de camera-app." xml:space="preserve"><value>The photo could not be taken. Try the camera app.</value></data>
+  <data name="Opslaan…" xml:space="preserve"><value>Saving…</value></data>
+  <data name="Je sessie is verlopen. Meld je aan in een nieuw tabblad en probeer opnieuw." xml:space="preserve"><value>Your session has expired. Sign in in a new tab and try again.</value></data>
+  <data name="Opslaan is tijdelijk niet gelukt. Probeer opnieuw." xml:space="preserve"><value>Saving failed. Try again.</value></data>
+  <data name="De verbinding is onderbroken. Probeer dezelfde opname opnieuw te versturen." xml:space="preserve"><value>The connection was interrupted. Try sending the same photo again.</value></data>
+  <data name="Catalogus wordt geladen…" xml:space="preserve"><value>Loading catalogue…</value></data>
+  <data name="De artikelcache is leeg. Zoeken vraagt Odoo rechtstreeks om het artikel." xml:space="preserve"><value>No products are cached. Searches query Odoo directly.</value></data>
+  <data name="Systeemstatus controleren" xml:space="preserve"><value>Check system status</value></data>
+  <data name="Verbinding controleren" xml:space="preserve"><value>Checking connection</value></data>
+  <data name="Systeemstatus" xml:space="preserve"><value>System status</value></data>
+  <data name="Sluiten" xml:space="preserve"><value>Close</value></data>
+  <data name="Online" xml:space="preserve"><value>Online</value></data>
+  <data name="Offline modus" xml:space="preserve"><value>Offline mode</value></data>
+  <data name="Beperkt beschikbaar" xml:space="preserve"><value>Limited availability</value></data>
+  <data name="Bereikbaar" xml:space="preserve"><value>Reachable</value></data>
+  <data name="Onbereikbaar" xml:space="preserve"><value>Unreachable</value></data>
+  <data name="Onbekend" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Afgesloten sessie" xml:space="preserve"><value>Signed out</value></data>
+  <data name="Meld je opnieuw aan om de systeemstatus op te vragen." xml:space="preserve"><value>Sign in again to check system status.</value></data>
+  <data name="De achterliggende systemen hebben een onbekende status." xml:space="preserve"><value>The status of the connected systems is unknown.</value></data>
+  <data name="Artikelen uit de cache en hun bestanden zijn beschikbaar. Nieuwe artikelen en fotorechten vereisen Odoo." xml:space="preserve"><value>Cached products and files are available. New products and photo permissions require Odoo.</value></data>
+  <data name="Dossierbestanden zijn tijdelijk onbeschikbaar. Artikelinformatie kan beschikbaar blijven." xml:space="preserve"><value>Files are temporarily unavailable. Product information may still be available.</value></data>
+  <data name="Odoo is onbereikbaar en er zijn geen beschikbare artikelen in de cache." xml:space="preserve"><value>Odoo is unreachable and no products are available in the cache.</value></data>
+  <data name="Artikelen zoeken en dossierbestanden bekijken." xml:space="preserve"><value>Find products and view their files.</value></data>
+  <data name="Bij dit artikel kun je een foto toevoegen." xml:space="preserve"><value>You can add a photo to this product.</value></data>
+  <data name="Het fotorecht voor dit artikel kon niet worden gecontroleerd." xml:space="preserve"><value>Photo permissions for this product could not be checked.</value></data>
+  <data name="De server controleert de verbindingen." xml:space="preserve"><value>The server is checking the connections.</value></data>
+  <data name="Webserver" xml:space="preserve"><value>Web server</value></data>
+  <data name="Dossieropslag" xml:space="preserve"><value>File storage</value></data>
+  <data name="Laatste controle" xml:space="preserve"><value>Last check</value></data>
+  <data name="Laatste catalogusvernieuwing" xml:space="preserve"><value>Last catalogue refresh</value></data>
+  <data name="Artikelen in cache" xml:space="preserve"><value>Cached products</value></data>
+  <data name="Catalogus" xml:space="preserve"><value>Catalogue</value></data>
+  <data name="Laatste vernieuwing mislukt" xml:space="preserve"><value>Last refresh failed</value></data>
+  <data name="Eerste lading bezig" xml:space="preserve"><value>Initial load in progress</value></data>
+  <data name="Leeg" xml:space="preserve"><value>Empty</value></data>
+  <data name="Beschikbaar" xml:space="preserve"><value>Available</value></data>
+  <data name="Tijdelijk onbeschikbaar" xml:space="preserve"><value>Temporarily unavailable</value></data>
+  <data name="Bovenliggende map" xml:space="preserve"><value>Parent folder</value></data>
+  <data name="De map is niet bereikbaar. Typ een ander serverpad." xml:space="preserve"><value>The folder is unreachable. Enter another server path.</value></data>
+  <data name="Controleer of de app terug bereikbaar is. Gebruik het nieuwe adres als je het HTTPS-adres wijzigde." xml:space="preserve"><value>Check whether the app is reachable again. If you changed the HTTPS address, use the new one.</value></data>
+  <data name="Toepassen is niet gelukt." xml:space="preserve"><value>Settings could not be applied.</value></data>
+  <data name="Instellingen opgeslagen. De app start opnieuw…" xml:space="preserve"><value>Settings saved. The app is restarting…</value></data>
+  <data name="Je hebt geen toegang tot configuratiebeheer." xml:space="preserve"><value>You do not have access to administration.</value></data>
+  <data name="Je hebt geen toegang tot Digitaal Dossier." xml:space="preserve"><value>You do not have access to Digitaal Dossier.</value></data>
+  <data name="De server kan het verzoek tijdelijk niet verwerken." xml:space="preserve"><value>The server is temporarily unable to process the request.</value></data>
+  <data name="Ongeldig intern artikelnummer." xml:space="preserve"><value>Invalid internal product number.</value></data>
+  <data name="Fotorecht kan tijdelijk niet worden gecontroleerd." xml:space="preserve"><value>Photo permissions cannot be checked at the moment.</value></data>
+  <data name="Je hebt geen fotorecht voor dit artikel." xml:space="preserve"><value>You do not have permission to add photos to this product.</value></data>
+  <data name="Deze upload-ID is al in gebruik." xml:space="preserve"><value>This upload ID is already in use.</value></data>
+  <data name="Bestandsconflict. Neem contact op met beheer." xml:space="preserve"><value>File conflict. Contact your administrator.</value></data>
+  <data name="Dossieropslag tijdelijk onbereikbaar. Probeer opnieuw." xml:space="preserve"><value>File storage is temporarily unavailable. Try again.</value></data>
+  <data name="De dossiermap kon niet worden voorbereid. Probeer opnieuw." xml:space="preserve"><value>The folder could not be prepared. Try again.</value></data>
+  <data name="De upload is ongeldig." xml:space="preserve"><value>The upload is invalid.</value></data>
+  <data name="Zoek het artikel opnieuw voordat je een foto opslaat." xml:space="preserve"><value>Search for the product again before saving a photo.</value></data>
+  <data name="Kies één foto." xml:space="preserve"><value>Choose one photo.</value></data>
+  <data name="Vernieuw de pagina voordat je opnieuw probeert." xml:space="preserve"><value>Refresh the page before trying again.</value></data>
+  <data name="De foto is te groot of de upload is ongeldig." xml:space="preserve"><value>The photo is too large or the upload is invalid.</value></data>
+  <data name="Kies een foto tot {0:0.#} MB." xml:space="preserve"><value>Choose a photo of up to {0:0.#} MB.</value></data>
+  <data name="Kies een JPEG- of PNG-foto." xml:space="preserve"><value>Choose a JPEG or PNG photo.</value></data>
+  <data name="De JPEG- of PNG-foto is beschadigd." xml:space="preserve"><value>The JPEG or PNG photo is corrupt.</value></data>
+  <data name="De foto overschrijdt de maximale afmetingen." xml:space="preserve"><value>The photo exceeds the maximum dimensions.</value></data>
+  <data name="De foto kon niet volledig worden gedecodeerd." xml:space="preserve"><value>The photo could not be fully decoded.</value></data>
+  <data name="De foto kon niet worden omgezet naar het gekozen formaat." xml:space="preserve"><value>The photo could not be converted to the selected format.</value></data>
+  <data name="Foto kon niet volledig worden voorbereid" xml:space="preserve"><value>The photo could not be fully prepared</value></data>
+  <data name="Publicatie mislukt. Vorige foto is hersteld" xml:space="preserve"><value>Publishing failed. The previous photo has been restored</value></data>
+  <data name="Publicatie mislukt. Probeer opnieuw" xml:space="preserve"><value>Publishing failed. Try again</value></data>
+  <data name="Onderbroken upload. Vorige foto is hersteld" xml:space="preserve"><value>Upload interrupted. The previous photo has been restored</value></data>
+  <data name="Beheeronderdelen" xml:space="preserve"><value>Administration sections</value></data>
+  <data name="Configuratie" xml:space="preserve"><value>Configuration</value></data>
+  <data name="Gebruikers" xml:space="preserve"><value>Users</value></data>
+  <data name="De nieuwe configuratie is toegepast." xml:space="preserve"><value>The new configuration has been applied.</value></data>
+  <data name="Toepassen slaat op en herstart de app automatisch." xml:space="preserve"><value>Apply saves the settings and restarts the app automatically.</value></data>
+  <data name="Kies onder Odoo of Development de echte productcatalogus gebruikt." xml:space="preserve"><value>Choose under Odoo whether Development uses the live product catalogue.</value></data>
+  <data name="Odoo-catalogus gebruiken in Development" xml:space="preserve"><value>Use the Odoo catalogue in Development</value></data>
+  <data name="Vul een HTTPS-adres, database, technische gebruiker, API-sleutel en bedrijfs-ID in voor Odoo." xml:space="preserve"><value>Enter an HTTPS address, database, technical user, API key and company ID for Odoo.</value></data>
+  <data name="Ja" xml:space="preserve"><value>Yes</value></data>
+  <data name="Nee" xml:space="preserve"><value>No</value></data>
+  <data name="Selecteren" xml:space="preserve"><value>Browse</value></data>
+  <data name="Toepassen" xml:space="preserve"><value>Apply</value></data>
+  <data name="Leeg laten om te behouden" xml:space="preserve"><value>Leave blank to keep the current value</value></data>
+  <data name="Lokale accounts melden zich aan met" xml:space="preserve"><value>Local accounts sign in using</value></data>
+  <data name="Wachtwoorden voor Active Directory beheer je in AD." xml:space="preserve"><value>Manage Active Directory passwords in AD.</value></data>
+  <data name="AD-beheerders" xml:space="preserve"><value>AD administrators</value></data>
+  <data name="Actief" xml:space="preserve"><value>Active</value></data>
+  <data name="Uitgeschakeld" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Rol" xml:space="preserve"><value>Role</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Nieuw wachtwoord" xml:space="preserve"><value>New password</value></data>
+  <data name="Gebruiker bijwerken" xml:space="preserve"><value>Update user</value></data>
+  <data name="Gebruiker toevoegen" xml:space="preserve"><value>Add user</value></data>
+  <data name="Toevoegen" xml:space="preserve"><value>Add</value></data>
+  <data name="Lezer" xml:space="preserve"><value>Reader</value></data>
+  <data name="Fotogebruiker" xml:space="preserve"><value>Photo contributor</value></data>
+  <data name="Beheerder" xml:space="preserve"><value>Administrator</value></data>
+  <data name="Pad op de server selecteren" xml:space="preserve"><value>Browse a server path</value></data>
+  <data name="Map" xml:space="preserve"><value>Folder</value></data>
+  <data name="Openen" xml:space="preserve"><value>Open</value></data>
+  <data name="Deze map kiezen" xml:space="preserve"><value>Choose this folder</value></data>
+  <data name="Deze map is niet bereikbaar voor de app." xml:space="preserve"><value>The app cannot access this folder.</value></data>
+  <data name="Gebruiker toegevoegd." xml:space="preserve"><value>User added.</value></data>
+  <data name="Gebruiker bijgewerkt." xml:space="preserve"><value>User updated.</value></data>
+  <data name="Dossiermap" xml:space="preserve"><value>File folder</value></data>
+  <data name="Map voor appgegevens" xml:space="preserve"><value>App data folder</value></data>
+  <data name="Eerste serverconfiguratie voltooid" xml:space="preserve"><value>Initial server configuration completed</value></data>
+  <data name="Bestandstype van opgeslagen foto's" xml:space="preserve"><value>File type for saved photos</value></data>
+  <data name="Maximale upload in bytes" xml:space="preserve"><value>Maximum upload size in bytes</value></data>
+  <data name="Maximale breedte in pixels" xml:space="preserve"><value>Maximum width in pixels</value></data>
+  <data name="Maximale hoogte in pixels" xml:space="preserve"><value>Maximum height in pixels</value></data>
+  <data name="Maximaal aantal pixels" xml:space="preserve"><value>Maximum number of pixels</value></data>
+  <data name="Tijdstip catalogus vernieuwen" xml:space="preserve"><value>Catalogue refresh time</value></data>
+  <data name="Controle-interval in seconden" xml:space="preserve"><value>Check interval in seconds</value></data>
+  <data name="Odoo-adres" xml:space="preserve"><value>Odoo address</value></data>
+  <data name="Databasenaam" xml:space="preserve"><value>Database name</value></data>
+  <data name="Technische gebruiker" xml:space="preserve"><value>Technical user</value></data>
+  <data name="Verwijzing naar API-sleutel" xml:space="preserve"><value>API key reference</value></data>
+  <data name="Nieuwe API-sleutel" xml:space="preserve"><value>New API key</value></data>
+  <data name="Time-out in seconden" xml:space="preserve"><value>Timeout in seconds</value></data>
+  <data name="Bedrijfs-ID's, één per regel" xml:space="preserve"><value>Company IDs, one per line</value></data>
+  <data name="Gedeelde artikelen meenemen" xml:space="preserve"><value>Include shared products</value></data>
+  <data name="Gearchiveerde artikelen meenemen" xml:space="preserve"><value>Include archived products</value></data>
+  <data name="ID van de fotogroep" xml:space="preserve"><value>Photo group ID</value></data>
+  <data name="Odoo-gebruikers, UPN = ID per regel" xml:space="preserve"><value>Odoo users, one UPN = ID per line</value></data>
+  <data name="LDAPS-host" xml:space="preserve"><value>LDAPS host</value></data>
+  <data name="LDAPS-poort" xml:space="preserve"><value>LDAPS port</value></data>
+  <data name="UPN-domein" xml:space="preserve"><value>UPN domain</value></data>
+  <data name="Leesgebruikers, één UPN per regel" xml:space="preserve"><value>Readers, one UPN per line</value></data>
+  <data name="AD-beheerders, één UPN per regel" xml:space="preserve"><value>AD administrators, one UPN per line</value></data>
+  <data name="Weekmail" xml:space="preserve"><value>Weekly email</value></data>
+  <data name="Weekmail inschakelen" xml:space="preserve"><value>Enable weekly email</value></data>
+  <data name="SMTP-host" xml:space="preserve"><value>SMTP host</value></data>
+  <data name="SMTP-poort" xml:space="preserve"><value>SMTP port</value></data>
+  <data name="STARTTLS inschakelen" xml:space="preserve"><value>Enable STARTTLS</value></data>
+  <data name="Afzender" xml:space="preserve"><value>Sender</value></data>
+  <data name="Ontvanger" xml:space="preserve"><value>Recipient</value></data>
+  <data name="SMTP-gebruiker" xml:space="preserve"><value>SMTP user</value></data>
+  <data name="Verwijzing naar SMTP-wachtwoord" xml:space="preserve"><value>SMTP password reference</value></data>
+  <data name="Nieuw SMTP-wachtwoord" xml:space="preserve"><value>New SMTP password</value></data>
+  <data name="Verzendtijd op maandag" xml:space="preserve"><value>Send time on Monday</value></data>
+  <data name="Toegestane hostnamen" xml:space="preserve"><value>Allowed hostnames</value></data>
+  <data name="HTTPS-luisteradres" xml:space="preserve"><value>HTTPS listen address</value></data>
+  <data name="Certificaatnaam in Windows" xml:space="preserve"><value>Windows certificate name</value></data>
+  <data name="Certificaatstore" xml:space="preserve"><value>Certificate store</value></data>
+  <data name="Locatie van de certificaatstore" xml:space="preserve"><value>Certificate store location</value></data>
+  <data name="Ongeldig certificaat toestaan" xml:space="preserve"><value>Allow an invalid certificate</value></data>
+  <data name="Certificaatbestand" xml:space="preserve"><value>Certificate file</value></data>
+  <data name="Nieuw certificaatwachtwoord" xml:space="preserve"><value>New certificate password</value></data>
+  <data name="Pad van dit configuratiebestand" xml:space="preserve"><value>Path to this configuration file</value></data>
+  <data name="Logging" xml:space="preserve"><value>Logging</value></data>
+  <data name="Algemeen logniveau" xml:space="preserve"><value>Default log level</value></data>
+  <data name="ASP.NET Core-logniveau" xml:space="preserve"><value>ASP.NET Core log level</value></data>
+  <data name="Controleer de waarden in de configuratievelden." xml:space="preserve"><value>Check the values in the configuration fields.</value></data>
+  <data name="Opslaan is mislukt. Controleer of de app schrijfrecht heeft op de configuratiemap." xml:space="preserve"><value>Saving failed. Check that the app can write to the configuration folder.</value></data>
+  <data name="De gebruikerslijst kan niet worden opgeslagen." xml:space="preserve"><value>The user list could not be saved.</value></data>
+  <data name="Het configuratiebestand kan niet worden gelezen. Controleer de inhoud en bestandsrechten op de server." xml:space="preserve"><value>The configuration file could not be read. Check its contents and permissions on the server.</value></data>
+  <data name="De gebruikerslijst is tijdelijk niet bereikbaar." xml:space="preserve"><value>The user list is temporarily unavailable.</value></data>
+  <data name="Laat minstens één actief beheeraccount achter." xml:space="preserve"><value>Keep at least one active administrator account.</value></data>
+  <data name="Er wordt al een configuratie toegepast." xml:space="preserve"><value>A configuration is already being applied.</value></data>
+  <data name="Pas minstens één instelling aan." xml:space="preserve"><value>Change at least one setting.</value></data>
+  <data name="Gebruiker niet gevonden." xml:space="preserve"><value>User not found.</value></data>
+  <data name="Vul een wachtwoord in." xml:space="preserve"><value>Enter a password.</value></data>
+  <data name="Die gebruikersnaam bestaat al." xml:space="preserve"><value>That username already exists.</value></data>
+  <data name="Kies een geldige rol." xml:space="preserve"><value>Choose a valid role.</value></data>
+  <data name="Kies een wachtwoord van 12 tot 256 tekens." xml:space="preserve"><value>Choose a password of 12 to 256 characters.</value></data>
+  <data name="Laat je eigen beheeraccount actief met de rol Beheerder." xml:space="preserve"><value>Keep your own administrator account active with the administrator role.</value></data>
+  <data name="Je beheerrechten zijn gewijzigd." xml:space="preserve"><value>Your administrator permissions have changed.</value></data>
+  <data name="De app kon niet starten met de nieuwe instellingen. De vorige configuratie is hersteld." xml:space="preserve"><value>The app could not start with the new settings. The previous configuration has been restored.</value></data>
+  <data name="Controleer het fotoformaat, de uploadlimieten, poorten en controle-intervallen." xml:space="preserve"><value>Check the photo format, upload limits, ports and check intervals.</value></data>
+  <data name="Controleer het dossierpad en de instellingen van Odoo en LDAPS." xml:space="preserve"><value>Check the file path and the Odoo and LDAPS settings.</value></data>
+  <data name="Controleer de SMTP-instellingen en de verwijzing naar het mailwachtwoord." xml:space="preserve"><value>Check the SMTP settings and the mail password reference.</value></data>
+  <data name="De app kan de gekozen dossiermap niet bereiken." xml:space="preserve"><value>The app cannot access the selected folder.</value></data>
+  <data name="Gebruik voor de gebruikersnaam maximaal 64 letters, cijfers, punten, streepjes of underscores." xml:space="preserve"><value>Use up to 64 letters, digits, dots, hyphens or underscores for the username.</value></data>
+  <data name="Gebruik afzonderlijke verwijzingen voor de Odoo-sleutel en het SMTP-wachtwoord." xml:space="preserve"><value>Use separate references for the Odoo key and the SMTP password.</value></data>
+  <data name="Vul positieve gehele bedrijfs-ID's in." xml:space="preserve"><value>Enter positive integer company IDs.</value></data>
+  <data name="Vul voor elke Odoo-gebruiker een unieke UPN en een positief gebruikers-ID in." xml:space="preserve"><value>Enter a unique UPN and a positive user ID for each Odoo user.</value></data>
+  <data name="Controleer het veld {0}." xml:space="preserve"><value>Check the field {0}.</value></data>
+  <data name="Gebruik bij opslaan via de app een sleutelverwijzing onder Secrets." xml:space="preserve"><value>When saving in the app, use a key reference under Secrets.</value></data>
+  <data name="Kies een geldig dossierpad. In Development moet het onder .local liggen." xml:space="preserve"><value>Choose a valid file path. In Development it must be under .local.</value></data>
+  <data name="Het configuratiebestand bevat geen JSON-object." xml:space="preserve"><value>The configuration file does not contain a JSON object.</value></data>
+  <data name="Het bestand is ondertussen gewijzigd. Open de pagina opnieuw en vergelijk je wijzigingen." xml:space="preserve"><value>The file has changed. Reopen this page and compare your changes.</value></data>
+</root>

@@ -1,0 +1,46 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Digitaal Dossier" Manufacturer="DigDoss" Version="$(var.Version)" ProductCode="$(var.ProductCode)"
+           UpgradeCode="BA26A682-7F52-4B05-A36B-AE74FAF07176" Scope="perMachine" InstallerVersion="500">
+    <MajorUpgrade Schedule="afterInstallExecute" DowngradeErrorMessage="Er is al een nieuwere versie geïnstalleerd." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="DigDoss" />
+    </StandardDirectory>
+    <StandardDirectory Id="CommonAppDataFolder">
+      <Directory Id="DATADIR" Name="DigDoss" />
+    </StandardDirectory>
+    <Component Id="DigDossData" Directory="DATADIR" Guid="E911714C-970C-4CA3-8C3E-F6DB172A7F45" Permanent="yes">
+      <CreateFolder>
+        <PermissionEx Sddl="D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)" />
+      </CreateFolder>
+    </Component>
+    <Component Id="DigDossService" Directory="INSTALLFOLDER" Guid="36BFB1A9-67DE-466D-9EF0-CD450BD505A2">
+      <File Id="ServiceExe" Source="$(var.Publish)\DigDoss.exe" KeyPath="yes" />
+      <ServiceInstall Id="InstallDigDoss" Name="DigDoss" DisplayName="Digitaal Dossier"
+                      Description="Interne webapp voor dossierbeheer"
+                      Type="ownProcess" Start="demand" ErrorControl="normal"
+                      Account="NT AUTHORITY\LocalService" />
+      <ServiceControl Id="ControlDigDoss" Name="DigDoss" Stop="both" Remove="uninstall" Wait="yes" />
+    </Component>
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <!-- Keep browser fonts private to the app and supply neutral MSI language for versioned files. -->
+      <File Source="$(var.Publish)\e_sqlite3.dll" DefaultLanguage="0" />
+      <File Source="$(var.Publish)\wwwroot\pdfjs\standard_fonts\LiberationSans-Bold.ttf" Subdirectory="wwwroot\pdfjs\standard_fonts" DefaultLanguage="0" />
+      <File Source="$(var.Publish)\wwwroot\pdfjs\standard_fonts\LiberationSans-BoldItalic.ttf" Subdirectory="wwwroot\pdfjs\standard_fonts" DefaultLanguage="0" />
+      <File Source="$(var.Publish)\wwwroot\pdfjs\standard_fonts\LiberationSans-Italic.ttf" Subdirectory="wwwroot\pdfjs\standard_fonts" DefaultLanguage="0" />
+      <File Source="$(var.Publish)\wwwroot\pdfjs\standard_fonts\LiberationSans-Regular.ttf" Subdirectory="wwwroot\pdfjs\standard_fonts" DefaultLanguage="0" />
+      <Files Include="$(var.Publish)\**">
+        <Exclude Files="$(var.Publish)\DigDoss.exe" />
+        <Exclude Files="$(var.Publish)\e_sqlite3.dll" />
+        <Exclude Files="$(var.Publish)\wwwroot\pdfjs\standard_fonts\LiberationSans-*.ttf" />
+        <Exclude Files="$(var.Publish)\**\*.pdb" />
+      </Files>
+    </ComponentGroup>
+    <Feature Id="Core" Title="Digitaal Dossier">
+      <ComponentRef Id="DigDossService" />
+      <ComponentRef Id="DigDossData" />
+      <ComponentGroupRef Id="AppFiles" />
+    </Feature>
+  </Package>
+</Wix>

@@ -1,0 +1,44 @@
+@inject Microsoft.AspNetCore.Authorization.IAuthorizationService AuthorizationService
+<!doctype html>
+<html lang="@AppLanguages.Current">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@(ViewData["Title"] is string title ? $"{title} | Digitaal Dossier" : "Digitaal Dossier")</title>
+    <meta name="theme-color" content="#102e37">
+    <link rel="manifest" href="~/app.webmanifest" asp-append-version="true">
+    <link rel="stylesheet" href="~/app.css" asp-append-version="true">
+</head>
+<body>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" asp-page="/Index"><span class="brand-mark" aria-hidden="true"></span>Digitaal Dossier</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form method="post" asp-page="/Login" asp-page-handler="Logout" class="session">
+                    <span>@User.Identity.Name</span>
+                    @if ((await AuthorizationService.AuthorizeAsync(User, null, "ConfiguratieBeheren")).Succeeded)
+                    {
+                        <a class="quiet" asp-page="/Admin">@T("Beheer")</a>
+                    }
+                    <a class="quiet language-link" asp-page="/Language" aria-label="@T("Taal wijzigen")" title="@T("Taal wijzigen")">@(AppLanguages.Current[..2].ToUpperInvariant())</a>
+                    <button class="quiet" type="submit">@T("Afmelden")</button>
+                </form>
+            }
+        </div>
+    </header>
+    @RenderBody()
+    <aside id="install-offer" class="panel install-offer" aria-labelledby="install-title" hidden>
+        <h2 id="install-title">@T("Digitaal Dossier installeren")</h2>
+        <p class="muted">@T("Open de app via een pictogram op je toestel.")</p>
+        <p id="install-help" class="muted" role="status" hidden>@T("Open het browsermenu en kies") <strong>@T("App installeren")</strong> @T("of") <strong>@T("Toevoegen aan startscherm")</strong>.</p>
+        <div class="inline">
+            <button id="install-start" class="primary" type="button">@T("Installeren")</button>
+            <button id="install-dismiss" class="quiet" type="button">@T("Later")</button>
+        </div>
+    </aside>
+    <script type="application/json" id="ui-translations">@Html.Raw(UiText.BrowserMessages())</script>
+    <script src="~/install.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

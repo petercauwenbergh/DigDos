@@ -1,0 +1,178 @@
+@page "/admin"
+@model AdminModel
+@{
+    ViewData["Title"] = T("Beheer");
+}
+<main class="shell admin-shell">
+    <div class="admin-title">
+        <h1>@T("Beheer")</h1>
+        <nav class="inline" aria-label="@T("Beheeronderdelen")">
+            <a class="quiet" href="#configuratie">@T("Configuratie")</a>
+            <a class="quiet" href="#gebruikers">@T("Gebruikers")</a>
+        </nav>
+    </div>
+    <div asp-validation-summary="All" class="notice error" role="alert"></div>
+    @if (Model.StartupError is { } startupError)
+    {
+        <p class="notice error" role="alert">@T(startupError)</p>
+    }
+    @if (Model.Applied)
+    {
+        <p class="notice success" role="status">@T("De nieuwe configuratie is toegepast.")</p>
+    }
+    @if (Model.Applying)
+    {
+        <p class="notice success" id="apply-status" role="status" aria-live="polite">@T("Instellingen opgeslagen. De app start opnieuw…")</p>
+    }
+    @if (TempData["AccountMessage"] is string message)
+    {
+        <p class="notice success" role="status">@T(message)</p>
+    }
+
+    <section class="panel admin-panel" id="configuratie">
+        <h2>@T("Configuratie")</h2>
+        <p class="muted"><code>@Model.FileName</code> · @T("Toepassen slaat op en herstart de app automatisch.")</p>
+        @if (Model.Development)
+        {
+            <p class="muted">@T("Kies onder Odoo of Development de echte productcatalogus gebruikt.")</p>
+        }
+        @if (Model.Fields.Count > 0)
+        {
+            <p class="notice" id="config-feedback" hidden role="status" aria-live="polite"></p>
+            <form method="post" asp-page-handler="Apply" class="admin-form">
+                <input name="revision" type="hidden" value="@Model.Revision">
+                @foreach (var group in Model.Fields.GroupBy(field => field.Group))
+                {
+                    <details class="config-group" open="@(group.Key == "Dossier" ? "open" : null)">
+                        <summary>@T(group.Key)</summary>
+                        <div class="config-grid">
+                        @foreach (var field in group)
+                        {
+                            var fieldId = "cfg-" + field.Key.Replace(":", "-").Replace(".", "-");
+                            var fieldName = "config." + field.Key;
+                            var enabled = field.Editable && !Model.Applying;
+                            <div class="config-field">
+                                <label for="@fieldId">@T(field.Label)</label>
+                                @if (field.Type is "list" or "numbers" or "mapping")
+                                {
+                                    <textarea id="@fieldId" name="@fieldName" readonly="@(!enabled)" rows="3">@field.Value</textarea>
+                                }
+                                else if (field.Type == "photoformat")
+                                {
+                                    <select id="@fieldId" name="@fieldName" disabled="@(!enabled)">
+                                        <option value="Png" selected="@(field.Value == "Png")">PNG (.png)</option>
+                                        <option value="Jpeg" selected="@(field.Value == "Jpeg")">JPEG (.jpg)</option>
+                                    </select>
+                                }
+                                else if (field.Type == "bool")
+                                {
+                                    <select id="@fieldId" name="@fieldName" disabled="@(!enabled)">
+                                        <option value="true" selected="@(field.Value == "true")">@T("Ja")</option>
+                                        <option value="false" selected="@(field.Value == "false")">@T("Nee")</option>
+                                    </select>
+                                }
+                                else if (field.Type is "folder" or "file")
+                                {
+                                    <div class="inline">
+                                        <input id="@fieldId" name="@fieldName" value="@field.Value" readonly="@(!enabled)">
+                                        @if (enabled)
+                                        {
+                                            <button type="button" class="quiet choose-path" data-for="@fieldId" data-kind="@field.Type">@T("Selecteren")</button>
+                                        }
+                                    </div>
+                                }
+                                else if (field.Type == "password")
+                                {
+                                    <input id="@fieldId" name="@fieldName" type="password" autocomplete="new-password"
+                                           placeholder="@T("Leeg laten om te behouden")" disabled="@(!enabled)">
+                                }
+                                else
+                                {
+                                    <input id="@fieldId" name="@fieldName" value="@field.Value" readonly="@(!enabled)"
+                                           type="@(field.Type == "readonly" ? "text" : field.Type)">
+                                }
+                            </div>
+                        }
+                        </div>
+                    </details>
+                }
+                <button type="submit" class="primary" disabled="@Model.Applying">@T("Toepassen")</button>
+            </form>
+        }
+    </section>
+
+    <section class="panel admin-panel" id="gebruikers">
+        <h2>@T("Gebruikers")</h2>
+        @if (!Model.Development)
+        {
+            <p class="muted">@T("Lokale accounts melden zich aan met") <code>local:gebruikersnaam</code>. @T("Wachtwoorden voor Active Directory beheer je in AD.")</p>
+            @if (Model.AdAdministrators.Length > 0)
+            {
+                <p class="muted">@T("AD-beheerders") · @string.Join(", ", Model.AdAdministrators)</p>
+            }
+        }
+        <div class="account-list">
+            @foreach (var account in Model.Accounts)
+            {
+                <details class="account-row">
+                    <summary><strong>@account.Name</strong><span>@AdminModel.RoleLabel(account.Role) · @T(account.Enabled ? "Actief" : "Uitgeschakeld")</span></summary>
+                    <form method="post" asp-page-handler="UpdateAccount" class="account-form">
+                        <input name="name" type="hidden" value="@account.Name">
+                        <label>@T("Rol")
+                            <select name="role">
+                            @foreach (var role in Enum.GetValues<AccountRole>())
+                            {
+                                <option value="@role" selected="@(role == account.Role)">@AdminModel.RoleLabel(role)</option>
+                            }
+                            </select>
+                        </label>
+                        <label>@T("Status")
+                            <select name="enabled">
+                                <option value="true" selected="@account.Enabled">@T("Actief")</option>
+                                <option value="false" selected="@(!account.Enabled)">@T("Uitgeschakeld")</option>
+                            </select>
+                        </label>
+                        <label>@T("Nieuw wachtwoord")
+                            <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256"
+                                   placeholder="@T("Leeg laten om te behouden")">
+                        </label>
+                        <button type="submit" class="quiet">@T("Gebruiker bijwerken")</button>
+                    </form>
+                </details>
+            }
+        </div>
+        <details class="account-row new-account">
+            <summary>@T("Gebruiker toevoegen")</summary>
+            <form method="post" asp-page-handler="CreateAccount" class="account-form">
+                <label>@T("Gebruikersnaam") <input name="name" required maxlength="64" autocomplete="off"></label>
+                <label>@T("Rol")
+                    <select name="role">
+                    @foreach (var role in Enum.GetValues<AccountRole>())
+                    {
+                        <option value="@role">@AdminModel.RoleLabel(role)</option>
+                    }
+                    </select>
+                </label>
+                <label>@T("Wachtwoord") <input name="password" type="password" required minlength="12" maxlength="256" autocomplete="new-password"></label>
+                <button type="submit" class="primary">@T("Toevoegen")</button>
+            </form>
+        </details>
+    </section>
+
+    <dialog id="path-dialog" aria-labelledby="path-title">
+        <h2 id="path-title">@T("Pad op de server selecteren")</h2>
+        <div class="inline">
+            <label class="path-address">@T("Map") <input id="path-address"></label>
+            <button type="button" class="quiet" id="browse-address">@T("Openen")</button>
+        </div>
+        <p id="path-error" class="notice error" hidden role="alert"></p>
+        <ul class="path-items" id="path-items"></ul>
+        <form method="dialog" class="dialog-actions">
+            <button class="quiet">@T("Annuleren")</button>
+            <button type="button" id="path-use" class="primary">@T("Deze map kiezen")</button>
+        </form>
+    </dialog>
+</main>
+@section Scripts {
+    <script src="~/admin.js" asp-append-version="true" type="module"></script>
+}

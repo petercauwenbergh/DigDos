@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build DigDoss",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/src/DigDoss/DigDoss.csproj"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "build DigDoss voor lokale debug",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build", "${workspaceFolder}/src/DigDoss/DigDoss.csproj", "--configuration", "Debug",
+        "--output", "${workspaceFolder}/.build/debug/development"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build DigDoss voor acceptatiedebug",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build", "${workspaceFolder}/src/DigDoss/DigDoss.csproj", "--configuration", "Debug",
+        "--output", "${workspaceFolder}/.build/debug/acceptance"
+      ],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

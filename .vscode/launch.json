@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "DigDoss · lokale demo",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build DigDoss voor lokale debug",
+      "program": "${workspaceFolder}/.build/debug/development/DigDoss.dll",
+      "cwd": "${workspaceFolder}/src/DigDoss",
+      "launchSettingsProfile": "Development",
+      "env": { "ASPNETCORE_ENVIRONMENT": "Development", "ASPNETCORE_URLS": "https://localhost:7164" },
+      "serverReadyAction": { "action": "openExternally", "pattern": "\\bNow listening on:\\s+(https://\\S+)" }
+    },
+    {
+      "name": "DigDoss · acceptatie",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build DigDoss voor acceptatiedebug",
+      "program": "${workspaceFolder}/.build/debug/acceptance/DigDoss.dll",
+      "cwd": "${workspaceFolder}/src/DigDoss",
+      "launchSettingsProfile": "Acceptance",
+      "env": { "ASPNETCORE_ENVIRONMENT": "Acceptance", "ASPNETCORE_URLS": "https://localhost:7165" },
+      "serverReadyAction": { "action": "openExternally", "pattern": "\\bNow listening on:\\s+(https://\\S+)" }
+    }
+  ]
+}

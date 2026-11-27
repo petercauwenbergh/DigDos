@@ -1,0 +1,26 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = T("Aanmelden");
+}
+<main class="shell login-shell">
+    <section class="panel login-panel">
+        <h1>@T("Aanmelden")</h1>
+        <p class="muted">@T("Meld je aan bij Digitaal Dossier.")</p>
+        <form method="post" class="login-form">
+            <input asp-for="ReturnUrl" type="hidden">
+            <div asp-validation-summary="ModelOnly" class="notice error" role="alert"></div>
+            <label asp-for="Username">@T("Gebruikersnaam")</label>
+            <input asp-for="Username" autocomplete="username" autofocus required maxlength="70">
+            <span asp-validation-for="Username"></span>
+            <label asp-for="Password">@T("Wachtwoord")</label>
+            <input asp-for="Password" type="password" autocomplete="current-password" required maxlength="256">
+            <span asp-validation-for="Password"></span>
+            <button class="primary" type="submit">@T("Aanmelden")</button>
+        </form>
+        @if (Model.Demo)
+        {
+            <p class="demo">@T("Lokale demo bij eerste gebruik.") <code>foto</code>, <code>lezer</code>, <code>admin</code> · @T("Wachtwoord") <code>lokaal</code>.</p>
+        }
+    </section>
+</main>

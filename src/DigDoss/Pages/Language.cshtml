@@ -1,0 +1,27 @@
+@page "/taal"
+@model LanguageModel
+@{
+    ViewData["Title"] = T("Taal");
+}
+<main class="shell admin-shell">
+    <section class="panel admin-panel">
+        <h1>@T("Taal")</h1>
+        <p class="muted">@T("Deze instelling bepaalt de taal van de app en de Odoo-productnaam.")</p>
+        @if (Model.Saved) { <p class="notice success" role="status">@T("Taal opgeslagen.")</p> }
+        <div asp-validation-summary="All" class="notice error" role="alert"></div>
+        <form method="post" class="admin-form">
+            <label for="language">@T("Weergavetaal")</label>
+            <select id="language" name="language">
+                @foreach (var language in AppLanguages.Labels)
+                {
+                    <option value="@language.Key" selected="@(language.Key == Model.Selected)">@language.Value</option>
+                }
+            </select>
+            <div class="inline">
+                <button class="primary" type="submit">@T("Opslaan")</button>
+                <a class="quiet" asp-page="/Index">@T("Naar Digitaal Dossier")</a>
+            </div>
+        </form>
+    </section>
+</main>
+

@@ -1,0 +1,129 @@
+@page
+@model IndexModel
+@inject Settings DossierSettings
+<main class="shell workspace">
+    <section class="search-area" aria-label="@T("Artikel zoeken")">
+        <form method="get" class="search-form">
+            <label for="article-code">@T("Artikelnummer of barcode")</label>
+            <div class="inline">
+                <input name="code" id="article-code" value="@Model.Code" placeholder="@T("Scan of voer een code in")" required maxlength="128"
+                       autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+                <button class="primary" type="submit">@T("Zoeken")</button>
+            </div>
+        </form>
+        @if (Model.Message is not null)
+        {
+            <p class="notice error" role="alert">@T(Model.Message)</p>
+        }
+        @if (Model.Choices.Count > 0)
+        {
+            <section class="panel choices" aria-label="@T("Gevonden artikelen")">
+                <h2>@T("Meerdere artikelen gevonden")</h2>
+                @foreach (var item in Model.Choices)
+                {
+                    <a asp-page="/Index" asp-route-code="@Model.Code" asp-route-choice="@item.Id">
+                        <strong>@item.Reference</strong><span>@item.NameFor(AppLanguages.Current)</span><small>Odoo-ID @item.Id@if (item.CompanyId is int company) {<text> · @T("Bedrijf") @company</text>}</small>
+                    </a>
+                }
+            </section>
+        }
+    </section>
+
+    @if (Model.Product is { } product)
+    {
+        var productName = product.NameFor(AppLanguages.Current);
+        <section class="panel dossier" aria-label="@T("Dossier")">
+            <div class="dossier-header">
+                <div>
+                    <p class="article-id">@product.Reference</p>
+                    @if (!string.IsNullOrWhiteSpace(productName))
+                    {
+                        <h2>@productName</h2>
+                    }
+                </div>
+                @if (Model.Right == PhotoRight.Allowed && Model.Dossier is not null)
+                {
+                    <button class="primary" type="button" id="photo-new"><span aria-hidden="true">+</span> @T(Model.HasPhotos ? "Nieuw" : "Foto toevoegen")</button>
+                }
+            </div>
+            <p class="notice success" id="save-notice" role="status" hidden>@T("Opgeslagen")</p>
+            @if (Model.StorageMessage is not null)
+            {
+                <p class="notice error" role="alert">@T(Model.StorageMessage)</p>
+            }
+            else if (Model.Dossier is { Exists: false })
+            {
+                <div class="empty"><h3>@T("Geen resultaat")</h3></div>
+            }
+            else if (Model.Dossier?.Files.Count == 0)
+            {
+                <div class="empty"><h3>@T("Geen bestanden")</h3></div>
+            }
+            else if (Model.Dossier is { } dossier)
+            {
+                <div class="file-grid">
+                    <section class="file-list" aria-label="@T("Bestanden")">
+                        <h3>@T("Bestanden") <span>@dossier.Files.Count</span></h3>
+                        <ul id="files">
+                        @foreach (var file in dossier.Files)
+                        {
+                            <li><button type="button" data-file="@file.Name" data-kind="@file.Kind"
+                                        data-url="@Url.Content($"~/api/dossiers/{product.Id}/bestand")"><span>@file.Name</span><small>@System.IO.Path.GetExtension(file.Name).TrimStart('.').ToUpperInvariant()</small></button></li>
+                        }
+                        </ul>
+                    </section>
+                    <section class="viewer" aria-label="@T("Voorbeeld")">
+                        <div class="viewer-bar">
+                            <strong id="current-file" aria-live="polite"></strong>
+                            <div class="inline"><button type="button" id="previous" class="quiet">@T("Vorige")</button><button type="button" id="next" class="quiet">@T("Volgende")</button></div>
+                        </div>
+                        <div id="preview" class="preview"></div>
+                    </section>
+                </div>
+            }
+            @if (Model.Right == PhotoRight.Allowed && Model.Dossier is not null)
+            {
+                <dialog id="photo-dialog" aria-labelledby="photo-title"
+                        data-max-width="@DossierSettings.MaxWidth" data-max-height="@DossierSettings.MaxHeight"
+                        data-max-pixels="@DossierSettings.MaxPixels">
+                    <h2 id="photo-title">@T("Nieuwe dossierfoto")</h2>
+                    <input type="file" id="photo-file" accept="image/jpeg,image/png" capture="environment" hidden>
+                    <video id="photo-camera" autoplay muted playsinline aria-label="@T("Camerabeeld")" hidden></video>
+                    <img id="photo-preview" alt="@T("Voorbeeld van de opname")" hidden>
+                    <p id="photo-opening" class="muted" role="status" hidden>@T("Camera openen…")</p>
+                    <p class="notice error" id="photo-error" role="alert" hidden></p>
+                    <form id="upload-form" method="post" action="@Url.Content($"~/api/dossiers/{product.Id}/foto")" asp-antiforgery="true">
+                        <div class="dialog-actions">
+                            <button type="button" class="quiet" id="photo-cancel">@T("Annuleren")</button>
+                            <button type="button" class="quiet" id="photo-native" hidden>@T("Camera-app openen")</button>
+                            <button type="button" class="quiet" id="photo-retake" hidden>@T("Opnieuw nemen")</button>
+                            <button type="button" class="primary" id="photo-capture" hidden disabled>@T("Foto nemen")</button>
+                            <button type="submit" class="primary" id="photo-confirm" hidden>@T("Bevestigen")</button>
+                        </div>
+                    </form>
+                </dialog>
+            }
+        </section>
+    }
+    else if (Model.Message is null && Model.Choices.Count == 0)
+    {
+        @if (Model.Loading) { <p class="muted" role="status">@T("Catalogus wordt geladen…")</p> }
+        else if (Model.Count == 0) { <p class="muted">@T("De artikelcache is leeg. Zoeken vraagt Odoo rechtstreeks om het artikel.")</p> }
+    }
+
+    <footer class="workspace-footer">
+        <button type="button" id="status-button" class="status-button" aria-haspopup="dialog" aria-label="@T("Systeemstatus controleren")">
+            <span id="status-dot" class="status-dot" aria-hidden="true"></span><span id="status-label">@T("Verbinding controleren")</span>
+        </button>
+    </footer>
+    <dialog id="status-dialog" aria-labelledby="status-title" data-photo-right="@Model.Right">
+        <h2 id="status-title">@T("Systeemstatus")</h2>
+        <p id="status-summary" class="muted"></p>
+        <dl id="status-details" class="details"></dl>
+        <form method="dialog"><button class="quiet">@T("Sluiten")</button></form>
+    </dialog>
+</main>
+
+@section Scripts {
+    <script src="~/app.js" asp-append-version="true" type="module"></script>
+}
